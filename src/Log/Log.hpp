@@ -1,13 +1,15 @@
 #pragma once
-#include <algorithm>
+#include <cstdlib>
 #include <cxxabi.h>
 #include <iostream>
+#include <memory>
 #include <mutex>
 #include <ostream>
+#include <sstream>
+#include <string>
 #include <typeindex>
+#include <typeinfo>
 
-#include "rfl.hpp"
-#include "rfl/json.hpp"
 #include "utils_export.h"
 UTILS_EXPORT extern std::mutex s_logMutex;
 
@@ -36,9 +38,7 @@ concept HasOstreamOperator = requires(std::ostream& os, const T& value) // NOLIN
 };
 
 template <typename T>
-concept HasPrintFormatter = requires(const T& value) {
-	{ std::format("{}", value) } -> std::same_as<std::string>;
-};
+concept HasFormatter = std::formattable<T, char>; // NOLINT
 
 template <typename T>
 concept HasStringOperator = requires(const T& value) // NOLINT
@@ -49,7 +49,7 @@ concept HasStringOperator = requires(const T& value) // NOLINT
 template <typename T>
 std::string CheckOperator(const T& object)
 {
-	if constexpr (HasPrintFormatter<T>)
+	if constexpr (HasFormatter<T>)
 	{
 		return std::format("{}", object);
 	}
@@ -57,6 +57,13 @@ std::string CheckOperator(const T& object)
 	else if constexpr (HasStringOperator<T>)
 	{
 		return static_cast<std::string>(object);
+	}
+
+	else if constexpr (HasOstreamOperator<T>)
+	{
+		std::ostringstream stream;
+		stream << object;
+		return stream.str();
 	}
 
 	return "[INVALID]";
@@ -78,47 +85,6 @@ void CheckOperator(std::ostream& os, const T& object)
 	}
 
 	os << "[INVALID]";
-}
-
-template <typename T>
-std::string CleanJson(const T& object)
-{
-	std::string json = rfl::json::write<rfl::SnakeCaseToCamelCase>(object);
-	std::erase(json, '{');
-	std::erase(json, '}');
-	std::erase(json, '"');
-
-	size_t pos = 0;
-	while ((pos = json.find(':', pos)) != std::string::npos)
-	{
-		if (pos + 1 < json.size() && json[pos + 1] != ' ')
-		{
-			json.insert(pos + 1, " ");
-			pos += 2;
-		}
-
-		else
-		{
-			pos++;
-		}
-	}
-
-	pos = 0;
-	while ((pos = json.find(',', pos)) != std::string::npos)
-	{
-		if (pos + 1 < json.size() && json[pos + 1] != ' ')
-		{
-			json.insert(pos + 1, " ");
-			pos += 2;
-		}
-
-		else
-		{
-			pos++;
-		}
-	}
-
-	return json;
 }
 
 template <typename... Args>

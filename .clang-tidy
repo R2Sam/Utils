@@ -60,6 +60,9 @@ ExtraArgs:
   - -Wno-unused-command-line-argument
   - -Wno-unused-parameter
 
+RemovedArgs:
+  - -freflection
+
 CheckOptions:
   # ---------------------------------------------------------------------------
   # Identifier naming

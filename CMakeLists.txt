@@ -75,13 +75,6 @@ file(GLOB_RECURSE SRC CONFIGURE_DEPENDS
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/*.c"
 )
 
-# reflect-cpp (vendored)
-set(REFLECT_SRC
-	"${CMAKE_CURRENT_SOURCE_DIR}/reflect/src/reflectcpp.cpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/reflect/src/reflectcpp_json.cpp"
-	"${CMAKE_CURRENT_SOURCE_DIR}/reflect/src/yyjson.c"
-)
-
 # =====================================================================
 # Target
 # =====================================================================
@@ -90,7 +83,7 @@ if(PROJECT_IS_TOP_LEVEL AND NOT BUILD_LIBRARY)
 	# Executable branch (top-level only): builds src/main.cpp as a
 	# test / scratch program.
 	# -----------------------------------------------------------------
-	add_executable(${PROJECT_NAME} ${SRC} ${REFLECT_SRC})
+	add_executable(${PROJECT_NAME} ${SRC})
 
 	set_target_properties(${PROJECT_NAME} PROPERTIES
 		RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
@@ -137,8 +130,14 @@ else()
 	)
 endif()
 
-# Declare C++23 as a public requirement — applies to both branches.
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
+# Declare C++26 as a public requirement — applies to both branches.
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_26)
+
+# Experimental C++26 reflection support (GCC 16+)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
+   AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 16)
+	target_compile_options(${PROJECT_NAME} PRIVATE -freflection)
+endif()
 
 # Prevent compiler extensions on this target regardless of the parent's
 # globals — the top-level branch above never helps a fetched build.
@@ -150,12 +149,10 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 target_include_directories(${PROJECT_NAME}
 	PUBLIC
 		$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-		$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/reflect/include>
 		# Generated export header (utils_export.h) lives here.
 		$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/export>
 		"${CMAKE_CURRENT_SOURCE_DIR}/src"
 	PRIVATE
-		"${CMAKE_CURRENT_SOURCE_DIR}/reflect/src"
 )
 
 project_enable_warnings(${PROJECT_NAME})

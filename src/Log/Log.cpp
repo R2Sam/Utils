@@ -1,5 +1,11 @@
 #include "Log.hpp"
 
+#include <array>
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+
 static std::mutex s_timeMutex;
 
 // Definition for the exported extern declared in Log.hpp.
