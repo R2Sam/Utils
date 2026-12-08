@@ -13,6 +13,7 @@ option(BUILD_LIBRARY  "Build as a library instead of an executable" ON)
 option(NATIVE         "Optimise for the host CPU"                  OFF)
 option(ENABLE_LTO     "Enable link-time optimisation (portable)"    ON)
 option(ENABLE_OPENMP  "Enable OpenMP"                               OFF)
+option(BUILD_TESTING	 "Build the test suite"								  ON)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -196,4 +197,12 @@ endif()
 if(ENABLE_OPENMP)
 	find_package(OpenMP REQUIRED)
 	target_link_libraries(${PROJECT_NAME} PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
+# =====================================================================
+# Tests (top-level only, library branch only)
+# =====================================================================
+if(PROJECT_IS_TOP_LEVEL AND BUILD_LIBRARY AND BUILD_TESTING)
+	enable_testing()
+	add_subdirectory(tests)
 endif()

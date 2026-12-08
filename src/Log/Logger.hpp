@@ -44,14 +44,14 @@ public:
 		u32 b = 0;
 	};
 
-	static constexpr Color RED = {.r = 230, .g = 41, .b = 55};
-	static constexpr Color GREEN = {.r = 0, .g = 228, .b = 48};
-	static constexpr Color YELLOW = {.r = 253, .g = 249, .b = 0};
-	static constexpr Color BLUE = {.r = 0, .g = 150, .b = 255};
-	static constexpr Color CYAN = {.r = 0, .g = 255, .b = 255};
-	static constexpr Color MAGENTA = {.r = 255, .g = 0, .b = 255};
-	static constexpr Color WHITE = {.r = 200, .g = 200, .b = 200};
-	static constexpr Color GRAY = {.r = 150, .g = 150, .b = 150};
+	static constexpr Color red = {.r = 230, .g = 41, .b = 55};
+	static constexpr Color green = {.r = 0, .g = 228, .b = 48};
+	static constexpr Color yellow = {.r = 253, .g = 249, .b = 0};
+	static constexpr Color blue = {.r = 0, .g = 150, .b = 255};
+	static constexpr Color cyan = {.r = 0, .g = 255, .b = 255};
+	static constexpr Color magenta = {.r = 255, .g = 0, .b = 255};
+	static constexpr Color white = {.r = 200, .g = 200, .b = 200};
+	static constexpr Color gray = {.r = 150, .g = 150, .b = 150};
 
 	/**
 	 * @brief Sets minimum log level
