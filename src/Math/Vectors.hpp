@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Assert.hpp"
+#include "../Assert.hpp"
 
 #ifdef RAYLIB
 #include "raylib.h"

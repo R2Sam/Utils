@@ -1,13 +1,13 @@
 #pragma once
 
 #include "Types.hpp"
-#include "utils_export.h"
+#include "Export.hpp"
 
 #include <chrono>
 #include <deque>
 #include <functional>
 
-class UTILS_EXPORT Stopwatch
+class PROJECT_EXPORT Stopwatch
 {
 public:
 
@@ -34,7 +34,7 @@ private:
 	std::string m_name;
 };
 
-class UTILS_EXPORT Timer
+class PROJECT_EXPORT Timer
 {
 public:
 

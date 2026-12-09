@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Assert.hpp"
+#include "../Assert.hpp"
 #include "Vectors.hpp"
 
 #ifdef RAYLIB

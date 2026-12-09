@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Log/Log.hpp"
-#include "Types.hpp"
-#include "utils_export.h"
+#include "Log.hpp"
+#include "../Types.hpp"
+#include "../Export.hpp"
 #include <format>
 #include <fstream>
 #include <iostream>
@@ -33,7 +33,7 @@ enum class LogLevel : u8
  * @brief Thread safe logging utility with differing levels for both console and file
  */
 
-class UTILS_EXPORT Logger
+class PROJECT_EXPORT Logger
 {
 public:
 

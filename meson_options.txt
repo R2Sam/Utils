@@ -1,0 +1,11 @@
+option('build_library', type: 'boolean', value: false,
+  description: 'Build as a library instead of an executable')
+
+option('native', type: 'boolean', value: false,
+  description: 'Optimise for the host CPU')
+
+option('enable_openmp', type: 'boolean', value: false,
+  description: 'Enable OpenMP')
+
+option('build_tests', type: 'boolean', value: false,
+  description: 'Build unit tests with Catch2')
