@@ -1,4 +1,4 @@
-project('Util', ['cpp', 'c'],
+project('Utils', ['cpp', 'c'],
 	version         : '0.0.1',
 	meson_version   : '>=1.3.0',
 	default_options : [
@@ -74,6 +74,12 @@ proj_dep = declare_dependency(
 	link_with : proj_lib,
 	include_directories : inc,
 	dependencies : [proj_deps],
+)
+
+# Export dependency
+meson.override_dependency(
+    meson.project_name().to_lower(),
+    proj_dep,
 )
 
 # ---------------------------------------------------------------------------

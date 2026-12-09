@@ -34,6 +34,7 @@ release-native:
 test:
 	$(call meson_build,build/debug,debug -Dbuild_library=true,-Db_sanitize=undefined -Db_lundef=false -Dbuild_tests=true)
 	meson test -C build/debug ${RUN_NAME}Tests --verbose
+	kitty --directory= -e zsh -c 'meson test -C build/debug ${RUN_NAME}Tests --verbose; echo; read -k 1 -s "?Press any key to exit..."'
 
 clean:
 	rm -rf build
